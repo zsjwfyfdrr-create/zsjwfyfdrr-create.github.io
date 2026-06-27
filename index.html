@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>短视频数据记录</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f4;
+      --surface: #ffffff;
+      --surface-2: #eef6f2;
+      --ink: #17211d;
+      --muted: #66736f;
+      --line: #dfe6df;
+      --accent: #087f5b;
+      --accent-dark: #056348;
+      --warm: #d9480f;
+      --soft: #fef3c7;
+      --danger: #b42318;
+      --shadow: 0 12px 32px rgba(23, 33, 29, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--bg);
+      letter-spacing: 0;
+    }
+
+    body {
+      min-height: 100%;
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(8, 127, 91, 0.08), transparent 220px),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    button,
+    input {
+      font: inherit;
+      letter-spacing: 0;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app {
+      width: min(100%, 520px);
+      margin: 0 auto;
+      padding: 18px 14px calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 2px 16px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.15;
+      font-weight: 800;
+    }
+
+    .save-pill {
+      flex: none;
+      padding: 7px 10px;
+      border: 1px solid rgba(8, 127, 91, 0.2);
+      border-radius: 999px;
+      color: var(--accent-dark);
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .section {
+      margin-bottom: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 14px 0;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .section-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .entry-form {
+      padding: 14px;
+    }
+
+    .date-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px 12px;
+      color: var(--ink);
+      background: #fff;
+      outline: 0;
+    }
+
+    input:focus {
+      border-color: rgba(8, 127, 91, 0.72);
+      box-shadow: 0 0 0 3px rgba(8, 127, 91, 0.12);
+    }
+
+    .quick-btn,
+    .ghost-btn,
+    .danger-btn {
+      min-height: 46px;
+      border-radius: 8px;
+      padding: 0 13px;
+      font-weight: 800;
+    }
+
+    .quick-btn,
+    .ghost-btn {
+      color: var(--accent-dark);
+      background: var(--surface-2);
+    }
+
+    .danger-btn {
+      color: var(--danger);
+      background: #fff1f0;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+
+    .primary-btn {
+      min-height: 48px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--accent);
+      font-weight: 850;
+      box-shadow: 0 10px 20px rgba(8, 127, 91, 0.22);
+    }
+
+    .primary-btn:active,
+    .quick-btn:active,
+    .ghost-btn:active,
+    .danger-btn:active {
+      transform: translateY(1px);
+    }
+
+    .status {
+      min-height: 20px;
+      margin: 10px 0 0;
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 14px;
+    }
+
+    .metric {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px 10px;
+      background: #fff;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 4px;
+      overflow-wrap: anywhere;
+      font-size: 21px;
+      line-height: 1.12;
+      font-weight: 850;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .metric.featured {
+      border-color: rgba(217, 72, 15, 0.22);
+      background: var(--soft);
+    }
+
+    .wide {
+      grid-column: 1 / -1;
+    }
+
+    .bar-list {
+      display: grid;
+      gap: 10px;
+      padding: 4px 14px 14px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) 76px;
+      gap: 8px;
+      align-items: center;
+      min-height: 24px;
+    }
+
+    .bar-day {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #e8ede8;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--warm));
+      transition: width 180ms ease;
+    }
+
+    .bar-value {
+      color: var(--ink);
+      text-align: right;
+      font-size: 13px;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .record-list {
+      display: grid;
+      gap: 8px;
+      padding: 14px;
+    }
+
+    .record {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px;
+      background: #fff;
+    }
+
+    .record-main {
+      min-width: 0;
+    }
+
+    .record-date {
+      margin-bottom: 5px;
+      font-weight: 850;
+    }
+
+    .record-values {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .record-actions {
+      display: flex;
+      gap: 7px;
+    }
+
+    .mini-btn {
+      min-width: 42px;
+      min-height: 38px;
+      border-radius: 8px;
+      color: var(--accent-dark);
+      background: var(--surface-2);
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .mini-btn.delete {
+      color: var(--danger);
+      background: #fff1f0;
+    }
+
+    .empty {
+      margin: 0;
+      padding: 16px 14px 18px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    @media (max-width: 360px) {
+      .app {
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+
+      .field-grid,
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .bar-row {
+        grid-template-columns: 30px minmax(0, 1fr) 62px;
+      }
+
+      .record {
+        grid-template-columns: 1fr;
+      }
+
+      .record-actions {
+        justify-content: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1 class="title">短视频数据记录</h1>
+      <span class="save-pill">本地保存</span>
+    </header>
+
+    <section class="section" aria-labelledby="entryTitle">
+      <div class="section-header">
+        <h2 class="section-title" id="entryTitle">每日录入</h2>
+        <p class="section-note" id="recordCount">0 天</p>
+      </div>
+
+      <form class="entry-form" id="entryForm">
+        <div class="date-row">
+          <label>
+            日期
+            <input type="date" id="date" required>
+          </label>
+          <button class="quick-btn" type="button" id="todayBtn" title="切换到今天">今天</button>
+        </div>
+
+        <div class="field-grid">
+          <label>
+            发布条数
+            <input type="number" id="videos" inputmode="numeric" min="0" step="1" value="0">
+          </label>
+          <label>
+            播放量
+            <input type="number" id="views" inputmode="numeric" min="0" step="1" value="0">
+          </label>
+          <label>
+            点赞
+            <input type="number" id="likes" inputmode="numeric" min="0" step="1" value="0">
+          </label>
+          <label>
+            评论
+            <input type="number" id="comments" inputmode="numeric" min="0" step="1" value="0">
+          </label>
+          <label class="wide">
+            粉丝增长
+            <input type="number" id="followers" inputmode="numeric" step="1" value="0">
+          </label>
+        </div>
+
+        <div class="actions">
+          <button class="primary-btn" type="submit">保存数据</button>
+          <button class="ghost-btn" type="button" id="exportBtn" title="导出 CSV">导出</button>
+        </div>
+        <p class="status" id="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="section" aria-labelledby="dayTitle">
+      <div class="section-header">
+        <h2 class="section-title" id="dayTitle">所选日期</h2>
+        <p class="section-note" id="selectedDayLabel"></p>
+      </div>
+      <div class="metrics" id="dayMetrics"></div>
+    </section>
+
+    <section class="section" aria-labelledby="weekTitle">
+      <div class="section-header">
+        <h2 class="section-title" id="weekTitle">本周合计</h2>
+        <p class="section-note" id="weekRange"></p>
+      </div>
+      <div class="metrics" id="weekMetrics"></div>
+      <div class="bar-list" id="weekBars"></div>
+    </section>
+
+    <section class="section" aria-labelledby="historyTitle">
+      <div class="section-header">
+        <h2 class="section-title" id="historyTitle">历史记录</h2>
+        <button class="danger-btn" type="button" id="clearBtn" title="删除全部记录">清空</button>
+      </div>
+      <div class="record-list" id="recordList"></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "short_video_tracker_records_v1";
+    const fields = ["videos", "views", "likes", "comments", "followers"];
+    const labels = {
+      videos: "发布",
+      views: "播放",
+      likes: "点赞",
+      comments: "评论",
+      followers: "粉丝"
+    };
+
+    const state = {
+      records: loadRecords()
+    };
+
+    const els = {
+      form: document.getElementById("entryForm"),
+      date: document.getElementById("date"),
+      todayBtn: document.getElementById("todayBtn"),
+      exportBtn: document.getElementById("exportBtn"),
+      clearBtn: document.getElementById("clearBtn"),
+      status: document.getElementById("status"),
+      recordCount: document.getElementById("recordCount"),
+      selectedDayLabel: document.getElementById("selectedDayLabel"),
+      dayMetrics: document.getElementById("dayMetrics"),
+      weekRange: document.getElementById("weekRange"),
+      weekMetrics: document.getElementById("weekMetrics"),
+      weekBars: document.getElementById("weekBars"),
+      recordList: document.getElementById("recordList")
+    };
+
+    const inputEls = Object.fromEntries(fields.map((field) => [field, document.getElementById(field)]));
+
+    init();
+
+    function init() {
+      els.date.value = todayISO();
+      fillForm(getRecord(els.date.value));
+      render();
+
+      els.form.addEventListener("submit", saveCurrentRecord);
+      els.date.addEventListener("change", () => {
+        fillForm(getRecord(els.date.value));
+        render();
+      });
+      els.todayBtn.addEventListener("click", () => {
+        els.date.value = todayISO();
+        fillForm(getRecord(els.date.value));
+        render();
+        setStatus("已切换到今天");
+      });
+      els.exportBtn.addEventListener("click", exportCsv);
+      els.clearBtn.addEventListener("click", clearAll);
+    }
+
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
+    }
+
+    function saveCurrentRecord(event) {
+      event.preventDefault();
+      const date = els.date.value;
+      if (!date) return;
+      state.records[date] = readForm(date);
+      persist();
+      render();
+      setStatus(`${formatDate(date)} 已保存`);
+    }
+
+    function readForm(date) {
+      const record = { date };
+      fields.forEach((field) => {
+        const raw = inputEls[field].value;
+        const value = Number.parseInt(raw, 10);
+        record[field] = Number.isFinite(value) ? value : 0;
+      });
+      record.videos = Math.max(0, record.videos);
+      record.views = Math.max(0, record.views);
+      record.likes = Math.max(0, record.likes);
+      record.comments = Math.max(0, record.comments);
+      return record;
+    }
+
+    function fillForm(record) {
+      fields.forEach((field) => {
+        inputEls[field].value = record[field] || 0;
+      });
+    }
+
+    function render() {
+      const dates = Object.keys(state.records).sort().reverse();
+      els.recordCount.textContent = `${dates.length} 天`;
+      renderDay();
+      renderWeek();
+      renderHistory(dates);
+    }
+
+    function renderDay() {
+      const date = els.date.value || todayISO();
+      const record = getRecord(date);
+      els.selectedDayLabel.textContent = formatDate(date);
+      els.dayMetrics.innerHTML = metricCards(record, true);
+    }
+
+    function renderWeek() {
+      const selected = els.date.value || todayISO();
+      const start = startOfWeek(selected);
+      const days = Array.from({ length: 7 }, (_, index) => addDays(start, index));
+      const records = days.map((date) => getRecord(date));
+      const totals = sumRecords(records);
+      const range = `${formatDate(days[0])} 至 ${formatDate(days[6])}`;
+      els.weekRange.textContent = range;
+      els.weekMetrics.innerHTML = metricCards(totals, true) + derivedMetrics(totals);
+      renderBars(days, records);
+    }
+
+    function metricCards(record, includeFeatured) {
+      const items = [
+        ["videos", "发布条数"],
+        ["views", "播放量"],
+        ["likes", "点赞"],
+        ["comments", "评论"],
+        ["followers", "粉丝增长"]
+      ];
+      return items.map(([key, label], index) => {
+        const featured = includeFeatured && index === 1 ? " featured" : "";
+        return `<div class="metric${featured}"><span>${label}</span><strong>${formatNumber(record[key] || 0)}</strong></div>`;
+      }).join("");
+    }
+
+    function derivedMetrics(record) {
+      const averageViews = record.videos > 0 ? Math.round(record.views / record.videos) : 0;
+      const engagement = record.views > 0 ? ((record.likes + record.comments) / record.views * 100).toFixed(1) : "0.0";
+      return [
+        `<div class="metric"><span>单条均播</span><strong>${formatNumber(averageViews)}</strong></div>`,
+        `<div class="metric"><span>互动率</span><strong>${engagement}%</strong></div>`
+      ].join("");
+    }
+
+    function renderBars(days, records) {
+      const weekNames = ["一", "二", "三", "四", "五", "六", "日"];
+      const maxViews = Math.max(1, ...records.map((record) => record.views || 0));
+      els.weekBars.innerHTML = days.map((date, index) => {
+        const value = records[index].views || 0;
+        const percent = Math.round(value / maxViews * 100);
+        return `
+          <div class="bar-row">
+            <div class="bar-day">周${weekNames[index]}</div>
+            <div class="bar-track" aria-label="${formatDate(date)} 播放量 ${formatNumber(value)}">
+              <span class="bar-fill" style="width: ${percent}%"></span>
+            </div>
+            <div class="bar-value">${formatNumber(value)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderHistory(dates) {
+      if (!dates.length) {
+        els.recordList.innerHTML = `<p class="empty">暂无记录</p>`;
+        return;
+      }
+
+      els.recordList.innerHTML = dates.map((date) => {
+        const record = state.records[date];
+        const values = fields.map((field) => `<span>${labels[field]} ${formatNumber(record[field] || 0)}</span>`).join("");
+        return `
+          <article class="record">
+            <div class="record-main">
+              <div class="record-date">${formatDate(date)}</div>
+              <div class="record-values">${values}</div>
+            </div>
+            <div class="record-actions">
+              <button class="mini-btn" type="button" data-action="edit" data-date="${date}" title="编辑 ${formatDate(date)}">编辑</button>
+              <button class="mini-btn delete" type="button" data-action="delete" data-date="${date}" title="删除 ${formatDate(date)}">删除</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      els.recordList.querySelectorAll("button[data-action]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const date = button.dataset.date;
+          if (button.dataset.action === "edit") {
+            els.date.value = date;
+            fillForm(getRecord(date));
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            setStatus(`${formatDate(date)} 已载入`);
+          } else {
+            delete state.records[date];
+            persist();
+            render();
+            setStatus(`${formatDate(date)} 已删除`);
+          }
+        });
+      });
+    }
+
+    function getRecord(date) {
+      return state.records[date] || {
+        date,
+        videos: 0,
+        views: 0,
+        likes: 0,
+        comments: 0,
+        followers: 0
+      };
+    }
+
+    function sumRecords(records) {
+      return records.reduce((total, record) => {
+        fields.forEach((field) => {
+          total[field] += record[field] || 0;
+        });
+        return total;
+      }, { videos: 0, views: 0, likes: 0, comments: 0, followers: 0 });
+    }
+
+    function clearAll() {
+      const dates = Object.keys(state.records);
+      if (!dates.length) return;
+      const ok = window.confirm("确定清空全部记录吗？");
+      if (!ok) return;
+      state.records = {};
+      persist();
+      fillForm(getRecord(els.date.value || todayISO()));
+      render();
+      setStatus("全部记录已清空");
+    }
+
+    function exportCsv() {
+      const dates = Object.keys(state.records).sort();
+      if (!dates.length) {
+        setStatus("暂无可导出的记录");
+        return;
+      }
+      const header = ["日期", "发布条数", "播放量", "点赞", "评论", "粉丝增长"];
+      const rows = dates.map((date) => {
+        const record = state.records[date];
+        return [date, record.videos, record.views, record.likes, record.comments, record.followers];
+      });
+      const csv = [header, ...rows]
+        .map((row) => row.map((cell) => `"${String(cell).replaceAll('"', '""')}"`).join(","))
+        .join("\n");
+      const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `短视频数据-${todayISO()}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      setStatus("CSV 已导出");
+    }
+
+    function todayISO() {
+      return toISO(new Date());
+    }
+
+    function startOfWeek(dateString) {
+      const date = parseDate(dateString);
+      const day = (date.getDay() + 6) % 7;
+      date.setDate(date.getDate() - day);
+      return toISO(date);
+    }
+
+    function addDays(dateString, amount) {
+      const date = parseDate(dateString);
+      date.setDate(date.getDate() + amount);
+      return toISO(date);
+    }
+
+    function parseDate(dateString) {
+      const [year, month, day] = dateString.split("-").map(Number);
+      return new Date(year, month - 1, day);
+    }
+
+    function toISO(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function formatDate(dateString) {
+      const [year, month, day] = dateString.split("-");
+      return `${year}/${month}/${day}`;
+    }
+
+    function formatNumber(value) {
+      return Number(value || 0).toLocaleString("zh-CN");
+    }
+
+    function setStatus(message) {
+      els.status.textContent = message;
+      window.clearTimeout(setStatus.timer);
+      setStatus.timer = window.setTimeout(() => {
+        els.status.textContent = "";
+      }, 2400);
+    }
+  </script>
+</body>
+</html>
