@@ -9,16 +9,17 @@
       color-scheme: light;
       --bg: #f6f7f4;
       --surface: #ffffff;
-      --surface-2: #eef6f2;
+      --surface-soft: #eef7f2;
       --ink: #17211d;
       --muted: #66736f;
       --line: #dfe6df;
       --accent: #087f5b;
       --accent-dark: #056348;
+      --blue: #1c6dd0;
       --warm: #d9480f;
-      --soft: #fef3c7;
+      --gold: #f8e6a0;
       --danger: #b42318;
-      --shadow: 0 12px 32px rgba(23, 33, 29, 0.08);
+      --shadow: 0 10px 28px rgba(23, 33, 29, 0.08);
     }
 
     * {
@@ -36,7 +37,7 @@
       margin: 0;
       color: var(--ink);
       background:
-        linear-gradient(180deg, rgba(8, 127, 91, 0.08), transparent 220px),
+        linear-gradient(180deg, rgba(8, 127, 91, 0.08), transparent 230px),
         var(--bg);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       font-size: 16px;
@@ -44,7 +45,9 @@
     }
 
     button,
-    input {
+    input,
+    select,
+    textarea {
       font: inherit;
       letter-spacing: 0;
     }
@@ -56,9 +59,9 @@
     }
 
     .app {
-      width: min(100%, 520px);
+      width: min(100%, 760px);
       margin: 0 auto;
-      padding: 18px 14px calc(28px + env(safe-area-inset-bottom));
+      padding: 16px 12px calc(28px + env(safe-area-inset-bottom));
     }
 
     .topbar {
@@ -66,32 +69,32 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 8px 2px 16px;
+      padding: 8px 2px 14px;
     }
 
     .title {
       margin: 0;
       font-size: 24px;
       line-height: 1.15;
-      font-weight: 800;
+      font-weight: 850;
     }
 
     .save-pill {
       flex: none;
       padding: 7px 10px;
-      border: 1px solid rgba(8, 127, 91, 0.2);
+      border: 1px solid rgba(8, 127, 91, 0.22);
       border-radius: 999px;
       color: var(--accent-dark);
       background: rgba(255, 255, 255, 0.72);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .section {
       margin-bottom: 12px;
       border: 1px solid var(--line);
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       box-shadow: var(--shadow);
       overflow: hidden;
     }
@@ -100,39 +103,46 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 14px 14px 0;
     }
 
     .section-title {
       margin: 0;
       font-size: 16px;
-      font-weight: 800;
+      font-weight: 850;
     }
 
     .section-note {
       margin: 0;
       color: var(--muted);
       font-size: 13px;
+      font-weight: 750;
       white-space: nowrap;
     }
 
-    .entry-form {
+    .panel {
+      display: grid;
+      gap: 12px;
       padding: 14px;
     }
 
-    .date-row {
+    .grid-2,
+    .grid-3 {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
       gap: 10px;
-      align-items: end;
-      margin-bottom: 12px;
     }
 
-    .field-grid {
-      display: grid;
+    .grid-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .wide {
+      grid-column: 1 / -1;
     }
 
     label {
@@ -140,10 +150,12 @@
       gap: 6px;
       color: var(--muted);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
-    input {
+    input,
+    select,
+    textarea {
       width: 100%;
       min-height: 46px;
       border: 1px solid var(--line);
@@ -154,24 +166,48 @@
       outline: 0;
     }
 
-    input:focus {
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
       border-color: rgba(8, 127, 91, 0.72);
       box-shadow: 0 0 0 3px rgba(8, 127, 91, 0.12);
     }
 
-    .quick-btn,
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .button-row.stretch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .primary-btn,
     .ghost-btn,
-    .danger-btn {
+    .danger-btn,
+    .mini-btn {
       min-height: 46px;
       border-radius: 8px;
       padding: 0 13px;
-      font-weight: 800;
+      font-weight: 850;
     }
 
-    .quick-btn,
+    .primary-btn {
+      color: #fff;
+      background: var(--accent);
+      box-shadow: 0 10px 20px rgba(8, 127, 91, 0.22);
+    }
+
     .ghost-btn {
       color: var(--accent-dark);
-      background: var(--surface-2);
+      background: var(--surface-soft);
     }
 
     .danger-btn {
@@ -179,170 +215,13 @@
       background: #fff1f0;
     }
 
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      margin-top: 14px;
-      align-items: center;
-    }
-
-    .primary-btn {
-      min-height: 48px;
-      border-radius: 8px;
-      color: #fff;
-      background: var(--accent);
-      font-weight: 850;
-      box-shadow: 0 10px 20px rgba(8, 127, 91, 0.22);
-    }
-
-    .primary-btn:active,
-    .quick-btn:active,
-    .ghost-btn:active,
-    .danger-btn:active {
-      transform: translateY(1px);
-    }
-
-    .status {
-      min-height: 20px;
-      margin: 10px 0 0;
-      color: var(--accent-dark);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      padding: 14px;
-    }
-
-    .metric {
-      min-width: 0;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 11px 10px;
-      background: #fff;
-    }
-
-    .metric strong {
-      display: block;
-      margin-top: 4px;
-      overflow-wrap: anywhere;
-      font-size: 21px;
-      line-height: 1.12;
-      font-weight: 850;
-    }
-
-    .metric span {
-      display: block;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 750;
-    }
-
-    .metric.featured {
-      border-color: rgba(217, 72, 15, 0.22);
-      background: var(--soft);
-    }
-
-    .wide {
-      grid-column: 1 / -1;
-    }
-
-    .bar-list {
-      display: grid;
-      gap: 10px;
-      padding: 4px 14px 14px;
-    }
-
-    .bar-row {
-      display: grid;
-      grid-template-columns: 34px minmax(0, 1fr) 76px;
-      gap: 8px;
-      align-items: center;
-      min-height: 24px;
-    }
-
-    .bar-day {
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .bar-track {
-      height: 10px;
-      border-radius: 999px;
-      background: #e8ede8;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      display: block;
-      width: 0;
-      height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, var(--accent), var(--warm));
-      transition: width 180ms ease;
-    }
-
-    .bar-value {
-      color: var(--ink);
-      text-align: right;
-      font-size: 13px;
-      font-weight: 800;
-      overflow-wrap: anywhere;
-    }
-
-    .record-list {
-      display: grid;
-      gap: 8px;
-      padding: 14px;
-    }
-
-    .record {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 10px;
-      align-items: center;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 11px;
-      background: #fff;
-    }
-
-    .record-main {
-      min-width: 0;
-    }
-
-    .record-date {
-      margin-bottom: 5px;
-      font-weight: 850;
-    }
-
-    .record-values {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 10px;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .record-actions {
-      display: flex;
-      gap: 7px;
-    }
-
     .mini-btn {
-      min-width: 42px;
+      min-width: 40px;
       min-height: 38px;
-      border-radius: 8px;
+      padding: 0 10px;
       color: var(--accent-dark);
-      background: var(--surface-2);
+      background: var(--surface-soft);
       font-size: 13px;
-      font-weight: 850;
     }
 
     .mini-btn.delete {
@@ -350,36 +229,256 @@
       background: #fff1f0;
     }
 
+    .primary-btn:active,
+    .ghost-btn:active,
+    .danger-btn:active,
+    .mini-btn:active {
+      transform: translateY(1px);
+    }
+
+    .status {
+      min-height: 20px;
+      margin: 0;
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .account-line {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .new-account {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 120px) auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .summary-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .summary-card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 850;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .metric {
+      min-width: 0;
+      border: 1px solid #e8eee8;
+      border-radius: 8px;
+      padding: 9px;
+      background: #fbfcfa;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 780;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 3px;
+      overflow-wrap: anywhere;
+      font-size: 18px;
+      line-height: 1.12;
+      font-weight: 900;
+    }
+
+    .metric.featured {
+      border-color: rgba(217, 72, 15, 0.24);
+      background: #fff7dc;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .analysis-list {
+      display: grid;
+      gap: 8px;
+      padding: 14px;
+    }
+
+    .analysis-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      background: #fff;
+    }
+
+    .analysis-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-weight: 850;
+    }
+
+    .score {
+      flex: none;
+      min-width: 54px;
+      color: #fff;
+      text-align: center;
+      border-radius: 999px;
+      padding: 2px 8px;
+      background: var(--accent);
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      border-radius: 999px;
+      padding: 2px 8px;
+      color: var(--accent-dark);
+      background: var(--surface-soft);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .tag.warm {
+      color: #8a3105;
+      background: var(--gold);
+    }
+
+    .table-wrap {
+      margin: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      min-width: 1180px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid #edf1ed;
+      padding: 9px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      color: var(--muted);
+      background: #fbfcfa;
+      font-size: 12px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    td {
+      max-width: 170px;
+      overflow-wrap: anywhere;
+    }
+
+    .record-title {
+      min-width: 150px;
+      font-weight: 850;
+    }
+
+    .record-review {
+      min-width: 190px;
+    }
+
+    .record-actions {
+      min-width: 94px;
+      white-space: nowrap;
+    }
+
     .empty {
       margin: 0;
       padding: 16px 14px 18px;
       color: var(--muted);
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       text-align: center;
     }
 
-    @media (max-width: 360px) {
-      .app {
-        padding-left: 10px;
-        padding-right: 10px;
+    .backup-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 0 14px 14px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (min-width: 680px) {
+      .summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
-      .field-grid,
-      .metrics {
+      .metric-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .grid-2,
+      .grid-3,
+      .filter-grid,
+      .new-account,
+      .account-line {
         grid-template-columns: 1fr;
       }
 
-      .bar-row {
-        grid-template-columns: 30px minmax(0, 1fr) 62px;
-      }
-
-      .record {
+      .button-row.stretch,
+      .backup-row {
         grid-template-columns: 1fr;
       }
 
-      .record-actions {
-        justify-content: flex-end;
+      .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
       }
     }
   </style>
@@ -391,344 +490,963 @@
       <span class="save-pill">本地保存</span>
     </header>
 
+    <section class="section" aria-labelledby="accountTitle">
+      <div class="section-header">
+        <h2 class="section-title" id="accountTitle">账号</h2>
+        <p class="section-note" id="accountCount">0 个账号</p>
+      </div>
+      <div class="panel">
+        <div class="account-line">
+          <label>
+            当前账号
+            <select id="accountSelect"></select>
+          </label>
+          <div class="button-row">
+            <button class="ghost-btn" type="button" id="renameAccountBtn">重命名</button>
+            <button class="danger-btn" type="button" id="deleteAccountBtn">删除账号</button>
+          </div>
+        </div>
+        <div class="new-account">
+          <label>
+            新账号名称
+            <input id="newAccountName" type="text" placeholder="例如：抖音主号">
+          </label>
+          <label>
+            平台
+            <select id="newAccountPlatform"></select>
+          </label>
+          <button class="primary-btn" type="button" id="addAccountBtn">新增账号</button>
+        </div>
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="entryTitle">
       <div class="section-header">
-        <h2 class="section-title" id="entryTitle">每日录入</h2>
-        <p class="section-note" id="recordCount">0 天</p>
+        <h2 class="section-title" id="entryTitle">录入视频</h2>
+        <p class="section-note" id="formMode">新增</p>
       </div>
 
-      <form class="entry-form" id="entryForm">
-        <div class="date-row">
+      <form class="panel" id="videoForm">
+        <div class="grid-2">
           <label>
-            日期
-            <input type="date" id="date" required>
-          </label>
-          <button class="quick-btn" type="button" id="todayBtn" title="切换到今天">今天</button>
-        </div>
-
-        <div class="field-grid">
-          <label>
-            发布条数
-            <input type="number" id="videos" inputmode="numeric" min="0" step="1" value="0">
+            发布日期
+            <input type="date" id="videoDate" required>
           </label>
           <label>
-            播放量
-            <input type="number" id="views" inputmode="numeric" min="0" step="1" value="0">
-          </label>
-          <label>
-            点赞
-            <input type="number" id="likes" inputmode="numeric" min="0" step="1" value="0">
-          </label>
-          <label>
-            评论
-            <input type="number" id="comments" inputmode="numeric" min="0" step="1" value="0">
+            平台
+            <select id="platform"></select>
           </label>
           <label class="wide">
-            粉丝增长
-            <input type="number" id="followers" inputmode="numeric" step="1" value="0">
+            视频标题
+            <input type="text" id="title" placeholder="例如：第 1 条口播测试">
           </label>
         </div>
 
-        <div class="actions">
-          <button class="primary-btn" type="submit">保存数据</button>
-          <button class="ghost-btn" type="button" id="exportBtn" title="导出 CSV">导出</button>
+        <div class="grid-3">
+          <label>
+            播放量
+            <input type="number" id="views" inputmode="numeric" min="0" step="1" placeholder="0">
+          </label>
+          <label>
+            点赞数
+            <input type="number" id="likes" inputmode="numeric" min="0" step="1" placeholder="0">
+          </label>
+          <label>
+            评论数
+            <input type="number" id="comments" inputmode="numeric" min="0" step="1" placeholder="0">
+          </label>
+          <label>
+            收藏数
+            <input type="number" id="favorites" inputmode="numeric" min="0" step="1" placeholder="0">
+          </label>
+          <label>
+            转发数
+            <input type="number" id="shares" inputmode="numeric" min="0" step="1" placeholder="0">
+          </label>
+          <label>
+            新增粉丝
+            <input type="number" id="followers" inputmode="numeric" step="1" placeholder="0">
+          </label>
+          <label>
+            完播率 %
+            <input type="number" id="completionRate" inputmode="decimal" min="0" max="100" step="0.1" placeholder="例如 38">
+          </label>
+          <label>
+            2秒跳出率 %
+            <input type="number" id="bounce2Rate" inputmode="decimal" min="0" max="100" step="0.1" placeholder="越低越好">
+          </label>
+          <label>
+            5秒完播率 %
+            <input type="number" id="completion5Rate" inputmode="decimal" min="0" max="100" step="0.1" placeholder="例如 55">
+          </label>
+          <label class="wide">
+            平均播放时长（秒）
+            <input type="number" id="avgWatchSeconds" inputmode="decimal" min="0" step="0.1" placeholder="例如 12.5">
+          </label>
+          <label class="wide">
+            备注/复盘
+            <textarea id="review" placeholder="写一下选题、封面、开头、评论区反馈和下次怎么改"></textarea>
+          </label>
+        </div>
+
+        <div class="button-row stretch">
+          <button class="primary-btn" type="submit" id="saveVideoBtn">保存视频</button>
+          <button class="ghost-btn" type="button" id="resetFormBtn">清空表单</button>
         </div>
         <p class="status" id="status" aria-live="polite"></p>
       </form>
     </section>
 
-    <section class="section" aria-labelledby="dayTitle">
+    <section class="section" aria-labelledby="summaryTitle">
       <div class="section-header">
-        <h2 class="section-title" id="dayTitle">所选日期</h2>
-        <p class="section-note" id="selectedDayLabel"></p>
+        <h2 class="section-title" id="summaryTitle">首页数据</h2>
+        <p class="section-note" id="summaryScope">当前账号</p>
       </div>
-      <div class="metrics" id="dayMetrics"></div>
+      <div class="summary-grid" id="summaryGrid"></div>
     </section>
 
-    <section class="section" aria-labelledby="weekTitle">
+    <section class="section" aria-labelledby="filterTitle">
       <div class="section-header">
-        <h2 class="section-title" id="weekTitle">本周合计</h2>
-        <p class="section-note" id="weekRange"></p>
+        <h2 class="section-title" id="filterTitle">筛选</h2>
+        <button class="ghost-btn" type="button" id="resetFiltersBtn">重置筛选</button>
       </div>
-      <div class="metrics" id="weekMetrics"></div>
-      <div class="bar-list" id="weekBars"></div>
+      <div class="filter-grid">
+        <label>
+          开始日期
+          <input type="date" id="dateFrom">
+        </label>
+        <label>
+          结束日期
+          <input type="date" id="dateTo">
+        </label>
+        <label>
+          平台
+          <select id="platformFilter"></select>
+        </label>
+        <label>
+          账号
+          <select id="accountFilter"></select>
+        </label>
+      </div>
     </section>
 
-    <section class="section" aria-labelledby="historyTitle">
+    <section class="section" aria-labelledby="analysisTitle">
       <div class="section-header">
-        <h2 class="section-title" id="historyTitle">历史记录</h2>
-        <button class="danger-btn" type="button" id="clearBtn" title="删除全部记录">清空</button>
+        <h2 class="section-title" id="analysisTitle">复盘分析</h2>
+        <p class="section-note" id="analysisCount">0 条</p>
       </div>
-      <div class="record-list" id="recordList"></div>
+      <div class="analysis-list" id="analysisList"></div>
+    </section>
+
+    <section class="section" aria-labelledby="recordsTitle">
+      <div class="section-header">
+        <h2 class="section-title" id="recordsTitle">视频记录</h2>
+        <p class="section-note" id="recordCount">0 条</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>平台</th>
+              <th>账号</th>
+              <th>标题</th>
+              <th>评分</th>
+              <th>标签</th>
+              <th>播放</th>
+              <th>点赞</th>
+              <th>评论</th>
+              <th>收藏</th>
+              <th>转发</th>
+              <th>涨粉</th>
+              <th>完播</th>
+              <th>2秒跳出</th>
+              <th>5秒完播</th>
+              <th>平均时长</th>
+              <th>复盘</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="recordBody"></tbody>
+        </table>
+      </div>
+      <div class="backup-row">
+        <button class="ghost-btn" type="button" id="exportJsonBtn">导出 JSON 备份</button>
+        <button class="ghost-btn" type="button" id="importJsonBtn">导入 JSON 恢复</button>
+        <button class="ghost-btn" type="button" id="exportCsvBtn">导出 CSV 表格</button>
+        <button class="danger-btn" type="button" id="clearAccountBtn">清空当前账号数据</button>
+      </div>
+      <input class="hidden" type="file" id="importFile" accept="application/json,.json">
     </section>
   </main>
 
   <script>
-    const STORAGE_KEY = "short_video_tracker_records_v1";
-    const fields = ["videos", "views", "likes", "comments", "followers"];
-    const labels = {
-      videos: "发布",
-      views: "播放",
-      likes: "点赞",
-      comments: "评论",
-      followers: "粉丝"
-    };
+    const APP_KEY = "short_video_tracker_data_v2";
+    const LEGACY_KEY = "short_video_tracker_records_v1";
+    const PLATFORMS = ["抖音", "小红书", "视频号", "快手", "B站", "其他"];
+    const DEFAULT_ACCOUNTS = [
+      { id: "acc_douyin_main", name: "抖音主号", platform: "抖音" },
+      { id: "acc_douyin_alt", name: "抖音小号", platform: "抖音" },
+      { id: "acc_xiaohongshu", name: "小红书", platform: "小红书" },
+      { id: "acc_wechat_video", name: "视频号", platform: "视频号" }
+    ];
+    const intFields = ["views", "likes", "comments", "favorites", "shares", "followers"];
+    const optionalNumberFields = ["completionRate", "bounce2Rate", "completion5Rate", "avgWatchSeconds"];
+    const els = {};
+    let editingId = null;
+    let state = loadState();
 
-    const state = {
-      records: loadRecords()
-    };
-
-    const els = {
-      form: document.getElementById("entryForm"),
-      date: document.getElementById("date"),
-      todayBtn: document.getElementById("todayBtn"),
-      exportBtn: document.getElementById("exportBtn"),
-      clearBtn: document.getElementById("clearBtn"),
-      status: document.getElementById("status"),
-      recordCount: document.getElementById("recordCount"),
-      selectedDayLabel: document.getElementById("selectedDayLabel"),
-      dayMetrics: document.getElementById("dayMetrics"),
-      weekRange: document.getElementById("weekRange"),
-      weekMetrics: document.getElementById("weekMetrics"),
-      weekBars: document.getElementById("weekBars"),
-      recordList: document.getElementById("recordList")
-    };
-
-    const inputEls = Object.fromEntries(fields.map((field) => [field, document.getElementById(field)]));
-
-    init();
+    document.addEventListener("DOMContentLoaded", init);
 
     function init() {
-      els.date.value = todayISO();
-      fillForm(getRecord(els.date.value));
-      render();
+      [
+        "accountSelect", "accountCount", "newAccountName", "newAccountPlatform", "addAccountBtn",
+        "renameAccountBtn", "deleteAccountBtn", "videoForm", "formMode", "videoDate", "platform",
+        "title", "views", "likes", "comments", "favorites", "shares", "followers",
+        "completionRate", "bounce2Rate", "completion5Rate", "avgWatchSeconds", "review",
+        "saveVideoBtn", "resetFormBtn", "status", "summaryGrid", "summaryScope",
+        "dateFrom", "dateTo", "platformFilter", "accountFilter", "resetFiltersBtn",
+        "analysisList", "analysisCount", "recordBody", "recordCount", "exportJsonBtn",
+        "importJsonBtn", "exportCsvBtn", "clearAccountBtn", "importFile"
+      ].forEach((id) => {
+        els[id] = document.getElementById(id);
+      });
 
-      els.form.addEventListener("submit", saveCurrentRecord);
-      els.date.addEventListener("change", () => {
-        fillForm(getRecord(els.date.value));
+      fillPlatformSelects();
+      resetForm();
+      bindEvents();
+      render();
+      setStatus("数据已在本机浏览器保存");
+    }
+
+    function bindEvents() {
+      els.accountSelect.addEventListener("change", () => {
+        state.activeAccountId = els.accountSelect.value;
+        els.accountFilter.value = state.activeAccountId;
+        persist();
+        resetForm();
         render();
       });
-      els.todayBtn.addEventListener("click", () => {
-        els.date.value = todayISO();
-        fillForm(getRecord(els.date.value));
-        render();
-        setStatus("已切换到今天");
-      });
-      els.exportBtn.addEventListener("click", exportCsv);
-      els.clearBtn.addEventListener("click", clearAll);
-    }
 
-    function loadRecords() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return {};
-        const parsed = JSON.parse(raw);
-        return parsed && typeof parsed === "object" ? parsed : {};
-      } catch {
-        return {};
-      }
-    }
+      els.addAccountBtn.addEventListener("click", addAccount);
+      els.renameAccountBtn.addEventListener("click", renameCurrentAccount);
+      els.deleteAccountBtn.addEventListener("click", deleteCurrentAccount);
+      els.videoForm.addEventListener("submit", saveVideo);
+      els.resetFormBtn.addEventListener("click", resetForm);
+      els.resetFiltersBtn.addEventListener("click", resetFilters);
+      els.exportJsonBtn.addEventListener("click", exportJson);
+      els.importJsonBtn.addEventListener("click", () => els.importFile.click());
+      els.importFile.addEventListener("change", importJson);
+      els.exportCsvBtn.addEventListener("click", exportCsv);
+      els.clearAccountBtn.addEventListener("click", clearCurrentAccountData);
 
-    function persist() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
-    }
-
-    function saveCurrentRecord(event) {
-      event.preventDefault();
-      const date = els.date.value;
-      if (!date) return;
-      state.records[date] = readForm(date);
-      persist();
-      render();
-      setStatus(`${formatDate(date)} 已保存`);
-    }
-
-    function readForm(date) {
-      const record = { date };
-      fields.forEach((field) => {
-        const raw = inputEls[field].value;
-        const value = Number.parseInt(raw, 10);
-        record[field] = Number.isFinite(value) ? value : 0;
-      });
-      record.videos = Math.max(0, record.videos);
-      record.views = Math.max(0, record.views);
-      record.likes = Math.max(0, record.likes);
-      record.comments = Math.max(0, record.comments);
-      return record;
-    }
-
-    function fillForm(record) {
-      fields.forEach((field) => {
-        inputEls[field].value = record[field] || 0;
+      ["dateFrom", "dateTo", "platformFilter", "accountFilter"].forEach((id) => {
+        els[id].addEventListener("change", render);
       });
     }
 
-    function render() {
-      const dates = Object.keys(state.records).sort().reverse();
-      els.recordCount.textContent = `${dates.length} 天`;
-      renderDay();
-      renderWeek();
-      renderHistory(dates);
+    function loadState() {
+      const saved = readJson(APP_KEY);
+      if (saved) return normalizeState(saved);
+      return migrateLegacyData();
     }
 
-    function renderDay() {
-      const date = els.date.value || todayISO();
-      const record = getRecord(date);
-      els.selectedDayLabel.textContent = formatDate(date);
-      els.dayMetrics.innerHTML = metricCards(record, true);
-    }
-
-    function renderWeek() {
-      const selected = els.date.value || todayISO();
-      const start = startOfWeek(selected);
-      const days = Array.from({ length: 7 }, (_, index) => addDays(start, index));
-      const records = days.map((date) => getRecord(date));
-      const totals = sumRecords(records);
-      const range = `${formatDate(days[0])} 至 ${formatDate(days[6])}`;
-      els.weekRange.textContent = range;
-      els.weekMetrics.innerHTML = metricCards(totals, true) + derivedMetrics(totals);
-      renderBars(days, records);
-    }
-
-    function metricCards(record, includeFeatured) {
-      const items = [
-        ["videos", "发布条数"],
-        ["views", "播放量"],
-        ["likes", "点赞"],
-        ["comments", "评论"],
-        ["followers", "粉丝增长"]
-      ];
-      return items.map(([key, label], index) => {
-        const featured = includeFeatured && index === 1 ? " featured" : "";
-        return `<div class="metric${featured}"><span>${label}</span><strong>${formatNumber(record[key] || 0)}</strong></div>`;
-      }).join("");
-    }
-
-    function derivedMetrics(record) {
-      const averageViews = record.videos > 0 ? Math.round(record.views / record.videos) : 0;
-      const engagement = record.views > 0 ? ((record.likes + record.comments) / record.views * 100).toFixed(1) : "0.0";
-      return [
-        `<div class="metric"><span>单条均播</span><strong>${formatNumber(averageViews)}</strong></div>`,
-        `<div class="metric"><span>互动率</span><strong>${engagement}%</strong></div>`
-      ].join("");
-    }
-
-    function renderBars(days, records) {
-      const weekNames = ["一", "二", "三", "四", "五", "六", "日"];
-      const maxViews = Math.max(1, ...records.map((record) => record.views || 0));
-      els.weekBars.innerHTML = days.map((date, index) => {
-        const value = records[index].views || 0;
-        const percent = Math.round(value / maxViews * 100);
-        return `
-          <div class="bar-row">
-            <div class="bar-day">周${weekNames[index]}</div>
-            <div class="bar-track" aria-label="${formatDate(date)} 播放量 ${formatNumber(value)}">
-              <span class="bar-fill" style="width: ${percent}%"></span>
-            </div>
-            <div class="bar-value">${formatNumber(value)}</div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderHistory(dates) {
-      if (!dates.length) {
-        els.recordList.innerHTML = `<p class="empty">暂无记录</p>`;
-        return;
+    function migrateLegacyData() {
+      const base = createDefaultState();
+      const legacy = readJson(LEGACY_KEY);
+      if (!legacy || typeof legacy !== "object") {
+        persistState(base);
+        return base;
       }
 
-      els.recordList.innerHTML = dates.map((date) => {
-        const record = state.records[date];
-        const values = fields.map((field) => `<span>${labels[field]} ${formatNumber(record[field] || 0)}</span>`).join("");
-        return `
-          <article class="record">
-            <div class="record-main">
-              <div class="record-date">${formatDate(date)}</div>
-              <div class="record-values">${values}</div>
-            </div>
-            <div class="record-actions">
-              <button class="mini-btn" type="button" data-action="edit" data-date="${date}" title="编辑 ${formatDate(date)}">编辑</button>
-              <button class="mini-btn delete" type="button" data-action="delete" data-date="${date}" title="删除 ${formatDate(date)}">删除</button>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      els.recordList.querySelectorAll("button[data-action]").forEach((button) => {
-        button.addEventListener("click", () => {
-          const date = button.dataset.date;
-          if (button.dataset.action === "edit") {
-            els.date.value = date;
-            fillForm(getRecord(date));
-            render();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-            setStatus(`${formatDate(date)} 已载入`);
-          } else {
-            delete state.records[date];
-            persist();
-            render();
-            setStatus(`${formatDate(date)} 已删除`);
-          }
+      Object.keys(legacy).sort().forEach((date) => {
+        const item = legacy[date] || {};
+        base.videos.push({
+          id: createId("video"),
+          date,
+          platform: "旧数据",
+          accountId: "acc_douyin_main",
+          title: `旧数据汇总（${toInt(item.videos)}条视频）`,
+          views: toInt(item.views),
+          likes: toInt(item.likes),
+          comments: toInt(item.comments),
+          favorites: 0,
+          shares: 0,
+          followers: toInt(item.followers),
+          completionRate: null,
+          bounce2Rate: null,
+          completion5Rate: null,
+          avgWatchSeconds: null,
+          review: "由旧版每日汇总数据自动迁移",
+          migrated: true,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
         });
       });
+
+      persistState(base);
+      return base;
     }
 
-    function getRecord(date) {
-      return state.records[date] || {
-        date,
-        videos: 0,
-        views: 0,
-        likes: 0,
-        comments: 0,
-        followers: 0
+    function createDefaultState() {
+      return {
+        version: 2,
+        activeAccountId: "acc_douyin_main",
+        accounts: DEFAULT_ACCOUNTS.map((account) => ({
+          ...account,
+          createdAt: new Date().toISOString()
+        })),
+        videos: []
       };
     }
 
-    function sumRecords(records) {
-      return records.reduce((total, record) => {
-        fields.forEach((field) => {
-          total[field] += record[field] || 0;
-        });
-        return total;
-      }, { videos: 0, views: 0, likes: 0, comments: 0, followers: 0 });
+    function normalizeState(input) {
+      const normalized = {
+        version: 2,
+        activeAccountId: input.activeAccountId,
+        accounts: Array.isArray(input.accounts) ? input.accounts : [],
+        videos: Array.isArray(input.videos) ? input.videos : []
+      };
+
+      normalized.accounts = normalized.accounts
+        .filter((account) => account && account.id && account.name)
+        .map((account) => ({
+          id: String(account.id),
+          name: String(account.name),
+          platform: PLATFORMS.includes(account.platform) ? account.platform : "其他",
+          createdAt: account.createdAt || new Date().toISOString()
+        }));
+
+      if (!normalized.accounts.length) normalized.accounts = createDefaultState().accounts;
+      if (!normalized.accounts.some((account) => account.id === normalized.activeAccountId)) {
+        normalized.activeAccountId = normalized.accounts[0].id;
+      }
+
+      normalized.videos = normalized.videos
+        .filter((video) => video && video.date && video.accountId)
+        .map((video) => ({
+          id: video.id || createId("video"),
+          date: video.date,
+          platform: PLATFORMS.includes(video.platform) || video.platform === "旧数据" ? video.platform : "其他",
+          accountId: String(video.accountId),
+          title: video.title || "未命名视频",
+          views: toInt(video.views),
+          likes: toInt(video.likes),
+          comments: toInt(video.comments),
+          favorites: toInt(video.favorites),
+          shares: toInt(video.shares),
+          followers: toInt(video.followers),
+          completionRate: toOptionalNumber(video.completionRate, 0, 100),
+          bounce2Rate: toOptionalNumber(video.bounce2Rate, 0, 100),
+          completion5Rate: toOptionalNumber(video.completion5Rate, 0, 100),
+          avgWatchSeconds: toOptionalNumber(video.avgWatchSeconds, 0, 100000),
+          review: video.review || "",
+          migrated: Boolean(video.migrated),
+          createdAt: video.createdAt || new Date().toISOString(),
+          updatedAt: video.updatedAt || new Date().toISOString()
+        }));
+
+      persistState(normalized);
+      return normalized;
     }
 
-    function clearAll() {
-      const dates = Object.keys(state.records);
-      if (!dates.length) return;
-      const ok = window.confirm("确定清空全部记录吗？");
-      if (!ok) return;
-      state.records = {};
+    function persist() {
+      persistState(state);
+    }
+
+    function persistState(nextState) {
+      localStorage.setItem(APP_KEY, JSON.stringify(nextState));
+    }
+
+    function readJson(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function fillPlatformSelects() {
+      const platformOptions = PLATFORMS.map((platform) => `<option value="${escapeAttr(platform)}">${escapeHtml(platform)}</option>`).join("");
+      els.platform.innerHTML = platformOptions;
+      els.newAccountPlatform.innerHTML = platformOptions;
+      els.platformFilter.innerHTML = `<option value="all">全部平台</option>${platformOptions}<option value="旧数据">旧数据</option>`;
+    }
+
+    function render() {
+      renderAccounts();
+      renderSummaries();
+      renderAnalysis();
+      renderRecords();
+    }
+
+    function renderAccounts() {
+      els.accountCount.textContent = `${state.accounts.length} 个账号`;
+      els.accountSelect.innerHTML = state.accounts.map((account) => {
+        const selected = account.id === state.activeAccountId ? " selected" : "";
+        return `<option value="${escapeAttr(account.id)}"${selected}>${escapeHtml(account.name)} · ${escapeHtml(account.platform)}</option>`;
+      }).join("");
+
+      const currentValue = els.accountFilter.value || state.activeAccountId;
+      els.accountFilter.innerHTML = `<option value="all">全部账号</option>` + state.accounts.map((account) => {
+        return `<option value="${escapeAttr(account.id)}">${escapeHtml(account.name)}</option>`;
+      }).join("");
+      els.accountFilter.value = state.accounts.some((account) => account.id === currentValue) || currentValue === "all"
+        ? currentValue
+        : state.activeAccountId;
+      els.summaryScope.textContent = scopeLabel();
+    }
+
+    function renderSummaries() {
+      const scoped = videosForSummaryScope();
+      const today = todayISO();
+      const weekStart = startOfWeek(today);
+      const monthStart = today.slice(0, 8) + "01";
+      const periods = [
+        ["今日", scoped.filter((video) => video.date === today)],
+        ["本周", scoped.filter((video) => video.date >= weekStart && video.date <= today)],
+        ["本月", scoped.filter((video) => video.date >= monthStart && video.date <= today)]
+      ];
+      els.summaryGrid.innerHTML = periods.map(([name, videos]) => summaryCard(name, videos)).join("");
+    }
+
+    function summaryCard(name, videos) {
+      const summary = aggregate(videos);
+      const metrics = [
+        ["视频数", formatNumber(videos.length), false],
+        ["总播放量", formatNumber(summary.views), true],
+        ["总点赞", formatNumber(summary.likes), false],
+        ["总评论", formatNumber(summary.comments), false],
+        ["总收藏", formatNumber(summary.favorites), false],
+        ["总转发", formatNumber(summary.shares), false],
+        ["总涨粉", formatNumber(summary.followers), false],
+        ["平均完播率", formatPercent(summary.completionRate), false],
+        ["平均2秒跳出率", formatPercent(summary.bounce2Rate), false],
+        ["平均5秒完播率", formatPercent(summary.completion5Rate), false],
+        ["平均播放时长", formatDuration(summary.avgWatchSeconds), false]
+      ];
+      return `
+        <article class="summary-card">
+          <h3>${name}</h3>
+          <div class="metric-grid">
+            ${metrics.map(([label, value, featured]) => `
+              <div class="metric${featured ? " featured" : ""}">
+                <span>${label}</span>
+                <strong>${value}</strong>
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAnalysis() {
+      const videos = getFilteredVideos();
+      const scored = videos.map((video) => ({
+        video,
+        score: scoreVideo(video, accountVideos(video.accountId)),
+        tags: tagsForVideo(video, accountVideos(video.accountId))
+      })).sort((a, b) => b.score - a.score || b.video.date.localeCompare(a.video.date));
+      els.analysisCount.textContent = `${videos.length} 条`;
+
+      if (!videos.length) {
+        els.analysisList.innerHTML = `<p class="empty">暂无可分析的视频</p>`;
+        return;
+      }
+
+      els.analysisList.innerHTML = scored.slice(0, 5).map(({ video, score, tags }) => `
+        <article class="analysis-item">
+          <div class="analysis-title">
+            <span>${escapeHtml(video.title || "未命名视频")}</span>
+            <span class="score">${score}分</span>
+          </div>
+          <div class="tag-list">${tagHtml(tags)}</div>
+        </article>
+      `).join("");
+    }
+
+    function renderRecords() {
+      const videos = getFilteredVideos().sort((a, b) => b.date.localeCompare(a.date) || b.updatedAt.localeCompare(a.updatedAt));
+      els.recordCount.textContent = `${videos.length} 条`;
+      if (!videos.length) {
+        els.recordBody.innerHTML = `<tr><td colspan="18"><p class="empty">暂无记录</p></td></tr>`;
+        return;
+      }
+
+      els.recordBody.innerHTML = videos.map((video) => {
+        const related = accountVideos(video.accountId);
+        const score = scoreVideo(video, related);
+        const tags = tagsForVideo(video, related);
+        return `
+          <tr>
+            <td>${formatDate(video.date)}</td>
+            <td>${escapeHtml(video.platform)}</td>
+            <td>${escapeHtml(accountName(video.accountId))}</td>
+            <td class="record-title">${escapeHtml(video.title || "未命名视频")}</td>
+            <td><span class="score">${score}分</span></td>
+            <td>${tagHtml(tags)}</td>
+            <td>${formatNumber(video.views)}</td>
+            <td>${formatNumber(video.likes)}</td>
+            <td>${formatNumber(video.comments)}</td>
+            <td>${formatNumber(video.favorites)}</td>
+            <td>${formatNumber(video.shares)}</td>
+            <td>${formatNumber(video.followers)}</td>
+            <td>${formatPercent(video.completionRate)}</td>
+            <td>${formatPercent(video.bounce2Rate)}</td>
+            <td>${formatPercent(video.completion5Rate)}</td>
+            <td>${formatDuration(video.avgWatchSeconds)}</td>
+            <td class="record-review">${escapeHtml(video.review || "")}</td>
+            <td class="record-actions">
+              <button class="mini-btn" type="button" data-action="edit" data-id="${escapeAttr(video.id)}">编辑</button>
+              <button class="mini-btn delete" type="button" data-action="delete" data-id="${escapeAttr(video.id)}">删除</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      els.recordBody.querySelectorAll("button[data-action]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const video = state.videos.find((item) => item.id === button.dataset.id);
+          if (!video) return;
+          if (button.dataset.action === "edit") editVideo(video);
+          if (button.dataset.action === "delete") deleteVideo(video);
+        });
+      });
+    }
+
+    function addAccount() {
+      const name = els.newAccountName.value.trim();
+      const platform = els.newAccountPlatform.value;
+      if (!name) {
+        setStatus("请先填写账号名称");
+        return;
+      }
+      if (state.accounts.some((account) => account.name === name)) {
+        setStatus("这个账号名称已经存在");
+        return;
+      }
+      const account = {
+        id: createId("acc"),
+        name,
+        platform,
+        createdAt: new Date().toISOString()
+      };
+      state.accounts.push(account);
+      state.activeAccountId = account.id;
+      els.accountFilter.value = account.id;
+      els.newAccountName.value = "";
       persist();
-      fillForm(getRecord(els.date.value || todayISO()));
+      resetForm();
       render();
-      setStatus("全部记录已清空");
+      setStatus(`${name} 已新增`);
+    }
+
+    function renameCurrentAccount() {
+      const account = currentAccount();
+      if (!account) return;
+      const nextName = window.prompt("请输入新的账号名称", account.name);
+      if (nextName === null) return;
+      const cleanName = nextName.trim();
+      if (!cleanName) {
+        setStatus("账号名称不能为空");
+        return;
+      }
+      if (state.accounts.some((item) => item.id !== account.id && item.name === cleanName)) {
+        setStatus("这个账号名称已经存在");
+        return;
+      }
+      account.name = cleanName;
+      persist();
+      render();
+      setStatus("账号已重命名");
+    }
+
+    function deleteCurrentAccount() {
+      const account = currentAccount();
+      if (!account) return;
+      if (state.accounts.length <= 1) {
+        setStatus("至少保留一个账号");
+        return;
+      }
+      const ok = window.confirm(`删除账号「${account.name}」会同时删除它的视频数据，确定吗？`);
+      if (!ok) return;
+      const typed = window.prompt("再次确认：请输入 删除账号");
+      if (typed !== "删除账号") {
+        setStatus("已取消删除账号");
+        return;
+      }
+      state.accounts = state.accounts.filter((item) => item.id !== account.id);
+      state.videos = state.videos.filter((video) => video.accountId !== account.id);
+      state.activeAccountId = state.accounts[0].id;
+      persist();
+      resetForm();
+      render();
+      setStatus("账号和对应数据已删除");
+    }
+
+    function saveVideo(event) {
+      event.preventDefault();
+      const active = currentAccount();
+      if (!active) return;
+      const video = readForm(active.id);
+      if (editingId) {
+        const index = state.videos.findIndex((item) => item.id === editingId);
+        if (index >= 0) {
+          state.videos[index] = {
+            ...state.videos[index],
+            ...video,
+            id: editingId,
+            updatedAt: new Date().toISOString()
+          };
+        }
+        setStatus("视频记录已更新");
+      } else {
+        state.videos.push({
+          ...video,
+          id: createId("video"),
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        });
+        setStatus("视频记录已保存");
+      }
+      persist();
+      resetForm();
+      render();
+    }
+
+    function readForm(accountId) {
+      return {
+        date: els.videoDate.value || todayISO(),
+        platform: els.platform.value || currentAccount().platform,
+        accountId,
+        title: els.title.value.trim() || "未命名视频",
+        views: readInt("views", 0),
+        likes: readInt("likes", 0),
+        comments: readInt("comments", 0),
+        favorites: readInt("favorites", 0),
+        shares: readInt("shares", 0),
+        followers: readInt("followers", null),
+        completionRate: readOptionalNumber("completionRate", 0, 100),
+        bounce2Rate: readOptionalNumber("bounce2Rate", 0, 100),
+        completion5Rate: readOptionalNumber("completion5Rate", 0, 100),
+        avgWatchSeconds: readOptionalNumber("avgWatchSeconds", 0, 100000),
+        review: els.review.value.trim()
+      };
+    }
+
+    function editVideo(video) {
+      editingId = video.id;
+      state.activeAccountId = video.accountId;
+      persist();
+      els.videoDate.value = video.date;
+      els.platform.value = PLATFORMS.includes(video.platform) ? video.platform : "其他";
+      els.title.value = video.title || "";
+      intFields.forEach((field) => {
+        els[field].value = video[field] ?? 0;
+      });
+      optionalNumberFields.forEach((field) => {
+        els[field].value = video[field] ?? "";
+      });
+      els.review.value = video.review || "";
+      els.formMode.textContent = "编辑中";
+      els.saveVideoBtn.textContent = "保存修改";
+      els.accountFilter.value = video.accountId;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setStatus("已载入这条视频");
+    }
+
+    function deleteVideo(video) {
+      const ok = window.confirm(`确定删除「${video.title || "未命名视频"}」吗？`);
+      if (!ok) return;
+      state.videos = state.videos.filter((item) => item.id !== video.id);
+      if (editingId === video.id) resetForm();
+      persist();
+      render();
+      setStatus("视频记录已删除");
+    }
+
+    function resetForm() {
+      editingId = null;
+      els.videoDate.value = todayISO();
+      const account = currentAccount();
+      els.platform.value = account ? account.platform : "抖音";
+      els.title.value = "";
+      intFields.forEach((field) => {
+        els[field].value = "";
+      });
+      optionalNumberFields.forEach((field) => {
+        els[field].value = "";
+      });
+      els.review.value = "";
+      els.formMode.textContent = "新增";
+      els.saveVideoBtn.textContent = "保存视频";
+    }
+
+    function resetFilters() {
+      els.dateFrom.value = "";
+      els.dateTo.value = "";
+      els.platformFilter.value = "all";
+      els.accountFilter.value = state.activeAccountId;
+      render();
+      setStatus("筛选已重置");
+    }
+
+    function exportJson() {
+      const backup = {
+        app: "short-video-tracker",
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        data: state
+      };
+      downloadFile(`短视频数据备份-${todayISO()}.json`, JSON.stringify(backup, null, 2), "application/json;charset=utf-8");
+      setStatus("JSON 备份已导出");
+    }
+
+    function importJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ""));
+          const imported = parsed.data && parsed.app === "short-video-tracker" ? parsed.data : parsed;
+          const nextState = normalizeState(imported);
+          const ok = window.confirm("导入会覆盖当前浏览器里的所有账号和视频数据，确定恢复吗？");
+          if (!ok) {
+            state = loadState();
+            render();
+            return;
+          }
+          state = nextState;
+          persist();
+          resetForm();
+          render();
+          setStatus("JSON 数据已导入");
+        } catch {
+          setStatus("导入失败：文件不是有效 JSON");
+        } finally {
+          els.importFile.value = "";
+        }
+      };
+      reader.readAsText(file);
     }
 
     function exportCsv() {
-      const dates = Object.keys(state.records).sort();
-      if (!dates.length) {
+      const videos = getFilteredVideos().sort((a, b) => a.date.localeCompare(b.date));
+      if (!videos.length) {
         setStatus("暂无可导出的记录");
         return;
       }
-      const header = ["日期", "发布条数", "播放量", "点赞", "评论", "粉丝增长"];
-      const rows = dates.map((date) => {
-        const record = state.records[date];
-        return [date, record.videos, record.views, record.likes, record.comments, record.followers];
+      const header = ["发布日期", "平台", "账号名称", "视频标题", "播放量", "点赞数", "评论数", "收藏数", "转发数", "新增粉丝", "完播率", "2秒跳出率", "5秒完播率", "平均播放时长", "评分", "标签", "复盘"];
+      const rows = videos.map((video) => {
+        const related = accountVideos(video.accountId);
+        return [
+          video.date,
+          video.platform,
+          accountName(video.accountId),
+          video.title,
+          video.views,
+          video.likes,
+          video.comments,
+          video.favorites,
+          video.shares,
+          video.followers,
+          emptyToBlank(video.completionRate),
+          emptyToBlank(video.bounce2Rate),
+          emptyToBlank(video.completion5Rate),
+          emptyToBlank(video.avgWatchSeconds),
+          scoreVideo(video, related),
+          tagsForVideo(video, related).join(" / "),
+          video.review
+        ];
       });
       const csv = [header, ...rows]
-        .map((row) => row.map((cell) => `"${String(cell).replaceAll('"', '""')}"`).join(","))
+        .map((row) => row.map((cell) => `"${String(cell ?? "").replaceAll('"', '""')}"`).join(","))
         .join("\n");
-      const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+      downloadFile(`短视频记录-${todayISO()}.csv`, "\ufeff" + csv, "text/csv;charset=utf-8");
+      setStatus("CSV 已导出");
+    }
+
+    function clearCurrentAccountData() {
+      const account = currentAccount();
+      if (!account) return;
+      const total = state.videos.filter((video) => video.accountId === account.id).length;
+      if (!total) {
+        setStatus("当前账号暂无数据");
+        return;
+      }
+      const ok = window.confirm(`将清空「${account.name}」的 ${total} 条视频数据，其他账号不受影响。确定吗？`);
+      if (!ok) return;
+      const typed = window.prompt("二次确认：请输入 清空");
+      if (typed !== "清空") {
+        setStatus("已取消清空");
+        return;
+      }
+      state.videos = state.videos.filter((video) => video.accountId !== account.id);
+      persist();
+      resetForm();
+      render();
+      setStatus("当前账号数据已清空");
+    }
+
+    function getFilteredVideos() {
+      const dateFrom = els.dateFrom.value;
+      const dateTo = els.dateTo.value;
+      const platform = els.platformFilter.value;
+      const account = els.accountFilter.value || state.activeAccountId;
+      return state.videos.filter((video) => {
+        if (account !== "all" && video.accountId !== account) return false;
+        if (platform !== "all" && video.platform !== platform) return false;
+        if (dateFrom && video.date < dateFrom) return false;
+        if (dateTo && video.date > dateTo) return false;
+        return true;
+      });
+    }
+
+    function videosForSummaryScope() {
+      const account = els.accountFilter.value || state.activeAccountId;
+      const platform = els.platformFilter.value || "all";
+      return state.videos.filter((video) => {
+        if (account !== "all" && video.accountId !== account) return false;
+        if (platform !== "all" && video.platform !== platform) return false;
+        return true;
+      });
+    }
+
+    function aggregate(videos) {
+      return {
+        views: sum(videos, "views"),
+        likes: sum(videos, "likes"),
+        comments: sum(videos, "comments"),
+        favorites: sum(videos, "favorites"),
+        shares: sum(videos, "shares"),
+        followers: sum(videos, "followers"),
+        completionRate: average(videos, "completionRate"),
+        bounce2Rate: average(videos, "bounce2Rate"),
+        completion5Rate: average(videos, "completion5Rate"),
+        avgWatchSeconds: average(videos, "avgWatchSeconds")
+      };
+    }
+
+    function scoreVideo(video, relatedVideos) {
+      const avgViews = averageValue(relatedVideos.filter((item) => item.views > 0), "views") || 0;
+      let viewsScore = 0;
+      if (avgViews > 0) {
+        const ratio = video.views / avgViews;
+        if (ratio >= 2) viewsScore = 30;
+        else if (ratio >= 1.3) viewsScore = 25;
+        else if (ratio >= 1) viewsScore = 20;
+        else if (ratio >= 0.5) viewsScore = 12;
+        else if (video.views > 0) viewsScore = 6;
+      } else {
+        viewsScore = Math.min(30, video.views / 1000 * 30);
+      }
+
+      const completionScore = Math.min(25, ((video.completionRate || 0) / 60) * 25);
+      const bounceScore = video.bounce2Rate == null ? 8 : Math.max(0, ((100 - video.bounce2Rate) / 100) * 20);
+      const completion5Score = Math.min(15, ((video.completion5Rate || 0) / 50) * 15);
+      const engagementRate = video.views > 0
+        ? (video.likes + video.comments + video.favorites + video.shares) / video.views * 100
+        : 0;
+      let engagementScore = 0;
+      if (engagementRate >= 10) engagementScore = 10;
+      else if (engagementRate >= 5) engagementScore = 7;
+      else if (engagementRate >= 2) engagementScore = 4;
+      else if (engagementRate > 0) engagementScore = 2;
+
+      return Math.max(0, Math.min(100, Math.round(viewsScore + completionScore + bounceScore + completion5Score + engagementScore)));
+    }
+
+    function tagsForVideo(video, relatedVideos) {
+      const tags = [];
+      const score = scoreVideo(video, relatedVideos);
+      const avgViews = averageValue(relatedVideos.filter((item) => item.views > 0), "views") || 0;
+      if (score >= 80) tags.push("高分");
+      if (video.views >= Math.max(1000, avgViews * 1.3)) tags.push("播放量高");
+      if (video.completionRate != null && video.completionRate >= 40) tags.push("完播率高");
+      if (video.bounce2Rate != null && video.bounce2Rate <= 35) tags.push("2秒跳出低");
+      if (video.completion5Rate != null && video.completion5Rate >= 50) tags.push("5秒完播高");
+      return tags.length ? tags : ["待观察"];
+    }
+
+    function tagHtml(tags) {
+      return `<div class="tag-list">${tags.map((tag) => `<span class="tag${tag === "高分" || tag.includes("高") ? " warm" : ""}">${escapeHtml(tag)}</span>`).join("")}</div>`;
+    }
+
+    function accountVideos(accountId) {
+      return state.videos.filter((video) => video.accountId === accountId);
+    }
+
+    function currentAccount() {
+      return state.accounts.find((account) => account.id === state.activeAccountId) || state.accounts[0];
+    }
+
+    function accountName(accountId) {
+      return state.accounts.find((account) => account.id === accountId)?.name || "已删除账号";
+    }
+
+    function scopeLabel() {
+      const account = els.accountFilter?.value || state.activeAccountId;
+      const platform = els.platformFilter?.value || "all";
+      const accountText = account === "all" ? "全部账号" : accountName(account);
+      const platformText = platform === "all" ? "全部平台" : platform;
+      return `${accountText} · ${platformText}`;
+    }
+
+    function readInt(id, min) {
+      const value = Number.parseInt(els[id].value, 10);
+      if (!Number.isFinite(value)) return 0;
+      return min === null ? value : Math.max(min, value);
+    }
+
+    function readOptionalNumber(id, min, max) {
+      const raw = els[id].value.trim();
+      if (!raw) return null;
+      const value = Number.parseFloat(raw);
+      if (!Number.isFinite(value)) return null;
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function toInt(value) {
+      const number = Number.parseInt(value, 10);
+      return Number.isFinite(number) ? number : 0;
+    }
+
+    function toOptionalNumber(value, min, max) {
+      if (value === null || value === undefined || value === "") return null;
+      const number = Number.parseFloat(value);
+      if (!Number.isFinite(number)) return null;
+      return Math.min(max, Math.max(min, number));
+    }
+
+    function sum(videos, key) {
+      return videos.reduce((total, video) => total + (Number(video[key]) || 0), 0);
+    }
+
+    function average(videos, key) {
+      const values = videos
+        .map((video) => video[key])
+        .filter((value) => value !== null && value !== undefined && value !== "");
+      return values.length ? averageValue(values.map((value) => ({ value })), "value") : null;
+    }
+
+    function averageValue(items, key) {
+      if (!items.length) return null;
+      return items.reduce((total, item) => total + (Number(item[key]) || 0), 0) / items.length;
+    }
+
+    function downloadFile(filename, content, type) {
+      const blob = new Blob([content], { type });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `短视频数据-${todayISO()}.csv`;
+      link.download = filename;
       document.body.appendChild(link);
       link.click();
       link.remove();
       URL.revokeObjectURL(url);
-      setStatus("CSV 已导出");
     }
 
     function todayISO() {
@@ -739,12 +1457,6 @@
       const date = parseDate(dateString);
       const day = (date.getDay() + 6) % 7;
       date.setDate(date.getDate() - day);
-      return toISO(date);
-    }
-
-    function addDays(dateString, amount) {
-      const date = parseDate(dateString);
-      date.setDate(date.getDate() + amount);
       return toISO(date);
     }
 
@@ -769,12 +1481,51 @@
       return Number(value || 0).toLocaleString("zh-CN");
     }
 
+    function formatPercent(value) {
+      if (value === null || value === undefined || value === "") return "-";
+      return `${round1(value)}%`;
+    }
+
+    function formatDuration(value) {
+      if (value === null || value === undefined || value === "") return "-";
+      const seconds = Number(value) || 0;
+      if (seconds < 60) return `${round1(seconds)}秒`;
+      const mins = Math.floor(seconds / 60);
+      const rest = Math.round(seconds % 60);
+      return `${mins}分${rest}秒`;
+    }
+
+    function round1(value) {
+      return Math.round(Number(value) * 10) / 10;
+    }
+
+    function emptyToBlank(value) {
+      return value === null || value === undefined ? "" : value;
+    }
+
+    function createId(prefix) {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function escapeAttr(value) {
+      return escapeHtml(value);
+    }
+
     function setStatus(message) {
       els.status.textContent = message;
       window.clearTimeout(setStatus.timer);
       setStatus.timer = window.setTimeout(() => {
         els.status.textContent = "";
-      }, 2400);
+      }, 2800);
     }
   </script>
 </body>
